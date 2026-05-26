@@ -34,9 +34,11 @@
         <div class="w-full bg-[#fdf2f2] border border-red-100 rounded-2xl p-6 md:p-10 flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-between">
             
             <div class="w-full lg:w-[55%] flex flex-col gap-6">
-                
+                <!-- <h2 class="text-xl md:text-2xl font-bold text-[#a81d22]" style="font-family: 'Hind Siliguri', sans-serif;">
+                    ঈদ কার্ড ১
+                </h2> -->
                 <h2 class="text-xl md:text-2xl font-bold text-[#a81d22]" style="font-family: 'Hind Siliguri', sans-serif;">
-                    পছন্দের ফ্রেমে পরিবর্তন করুন আপনার ফেসবুক প্রোফাইল ছবি
+                    পছন্দের ফ্রেমে আপনার ছবি দিন
                 </h2>
 
                 <div id="upload-box" class="w-full h-48 md:h-56 bg-gradient-to-r from-[#a81d22] to-[#dd2c31] rounded-xl border-2 border-dashed border-red-400 flex flex-col items-center justify-center text-white cursor-pointer hover:opacity-90 transition shadow-inner">
@@ -84,7 +86,73 @@
                 </button>
 
             </div>
+</div> 
 
-        </div> </div> <script src="script.js"></script>
+</div> 
+
+
+
+
+
+<div class="w-full bg-[#fdf2f2] border border-red-100 rounded-2xl p-6 md:p-10 flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-between">
+            
+            <div class="w-full lg:w-[55%] flex flex-col gap-6">
+                <!-- <h2 class="text-xl md:text-2xl font-bold text-[#a81d22]" style="font-family: 'Hind Siliguri', sans-serif;">
+                    ঈদ কার্ড ১
+                </h2> -->
+                <h2 class="text-xl md:text-2xl font-bold text-[#a81d22]" style="font-family: 'Hind Siliguri', sans-serif;">
+                    পছন্দের ফ্রেমে আপনার ছবি দিন
+                </h2>
+
+                <div id="upload-box" class="w-full h-48 md:h-56 bg-gradient-to-r from-[#a81d22] to-[#dd2c31] rounded-xl border-2 border-dashed border-red-400 flex flex-col items-center justify-center text-white cursor-pointer hover:opacity-90 transition shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-10 h-10 mb-2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+                    </svg>
+                    <span class="font-bold text-base md:text-lg" style="font-family: 'Hind Siliguri', sans-serif;">আপনার ছবি দিন</span>
+                    <input type="file" id="file-input" accept="image/*" class="hidden">
+                </div>
+
+                <div id="controls" class="w-full bg-white p-4 rounded-xl shadow-sm border border-gray-100 hidden">
+                    <label class="block text-sm font-medium text-gray-700 mb-1" style="font-family: 'Hind Siliguri', sans-serif;">ছবিটি বড়/ছোট করুন (Zoom):</label>
+                    <input type="range" id="zoom-slider" min="0.5" max="3" step="0.01" value="1" class="w-full accent-red-600">
+                </div>
+
+                <div class="w-full flex flex-col gap-2">
+                    <label class="font-bold text-gray-700 text-sm md:text-base" style="font-family: 'Hind Siliguri', sans-serif;">
+                        আপনার নাম লিখুন <span class="text-red-600">*</span>
+                    </label>
+                    <input type="text" id="name-input" placeholder="আপনার নাম" class="input input-bordered w-full bg-white focus:border-[#a81d22] focus:outline-none rounded-xl border-gray-300 text-gray-800" style="font-family: 'Hind Siliguri', sans-serif;" required />
+                </div>
+
+            </div>
+
+            <div class="w-full sm:w-[80%] md:w-[60%] lg:w-[38%] flex flex-col items-center">
+                
+                <div class="w-full aspect-square bg-white rounded-2xl p-2 shadow-lg border border-gray-100 mb-5">
+                    <div id="frame-container" class="relative w-full h-full overflow-hidden rounded-xl bg-gray-50 cursor-move">
+                        
+                        <img id="user-image" src="" alt="" class="absolute top-0 left-0 pointer-events-none select-none hidden" style="transform-origin: center;">
+                        
+                        <img src="assets/eid-card.png" alt="Asia Post Frame" class="absolute top-0 left-0 w-full h-full object-cover z-10 pointer-events-none select-none">
+                        
+                        <p id="display-name" class="absolute bottom-[26%] left-1/2 -translate-x-1/2 z-20 font-bold text-xl md:text-2xl text-[#ecd599] text-center w-full px-4 pointer-events-none whitespace-nowrap" style="font-family: 'Hind Siliguri', sans-serif; text-shadow: 0px 2px 4px rgba(0,0,0,0.9);"></p>
+                        
+                    </div>
+                </div>
+
+                <button id="download-btn" class="btn bg-gradient-to-r from-[#a81d22] to-[#dd2c31] hover:from-[#7a0d10] hover:to-[#a81d22] text-white font-bold px-8 py-3 rounded-xl border-none shadow-md flex items-center justify-center gap-2 transition duration-200 w-full" style="font-family: 'Hind Siliguri', sans-serif;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    ইমেজটি ডাউনলোড করুন
+                </button>
+
+            </div>
+</div> 
+
+</div> 
+
+<script src="script.js"></script>
 </body>
 </html>
