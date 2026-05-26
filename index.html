@@ -1,74 +1,81 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>ফটোকার্ড মেকার</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
-        input, button { margin: 10px; padding: 10px; font-size: 16px; }
-        canvas { border: 1px solid #ccc; margin-top: 20px; max-width: 100%; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- daisy ui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <!-- tailwindcss cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font-awesome cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 </head>
 <body>
-
-    <h2>সহজ ফটোকার্ড মেকার</h2>
+        <div class="w-full max-w-[1920px] h-24 md:h-40 bg-white flex items-center justify-center mx-auto shadow-sm border-b border-gray-100">
     
-    <input type="text" id="nameInput" placeholder="আপনার নাম লিখুন"><br>
-    <input type="file" id="imageInput" accept="image/*"><br>
-    <button onclick="generateCard()">ফটোকার্ড তৈরি করুন</button><br>
+        <img src="assets/logo.png" alt="Logo" class="w-40 h-auto md:w-[250px] md:h-[250px] object-contain">
     
-    <a id="downloadBtn" style="display:none;"><button style="background: green; color: white;">ডাউনলোড করুন</button></a><br>
+        </div>
 
-    <canvas id="cardCanvas" width="800" height="800"></canvas>
 
-    <script>
-        function generateCard() {
-            const canvas = document.getElementById('cardCanvas');
-            const ctx = canvas.getContext('2d');
-            const name = document.getElementById('nameInput').value;
-            const imageInput = document.getElementById('imageInput').files[0];
 
-            if (!name || !imageInput) {
-                alert("দয়া করে নাম এবং ছবি দুটোই দিন!");
-                return;
-            }
 
-            // ১. প্রথমে আপনার ফ্রেমের ছবি লোড করুন
-            const frame = new Image();
-            frame.src = 'https://i.ibb.co/v4b3Ym7/frame.png'; // এখানে আপনার ফ্রেমের আসল লিংক দিবেন
+
+
+
+    <div class="w-full max-w-[1200px] mx-auto p-4 md:p-8 font-sans">
+
+        <div class="w-full bg-gradient-to-r from-[#7a0d10] via-[#a81d22] to-[#7a0d10] text-white text-center py-6 px-8 rounded-2xl shadow-md mb-8">
+                <p class="text-sm md:text-base lg:text-lg leading-relaxed font-medium">
+            বাংলাবাজার পত্রিকা বাংলাদেশের একটি দৈনিক জাতীয় পত্রিকা এবং অনলাইন নিউজ পোর্টাল, যা সমসাময়িক বিষয়াবলী, জাতীয় 
+            ও আন্তর্জাতিক সংবাদ, বিশেষ প্রতিবেদন এবং আলোচিত ঘটনাবলীর নির্ভরযোগ্য, সময়োপযোগী ও গভীর 
+            বিশ্লেষণধর্মী সংবাদ পরিবেশন করে।
+            </p>
+        </div>
+
+        <div class="w-full bg-[#fdf2f2] border border-red-100 rounded-2xl p-6 md:p-10 flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-between">
+        
+            <div class="w-full lg:w-[55%] flex flex-col gap-6">
             
-            frame.onload = function() {
-                // ২. ইউজারের ছবি লোড করুন
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const userImg = new Image();
-                    userImg.onload = function() {
-                        // ক্যানভাস পরিষ্কার করা
-                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                <h2 class="text-xl md:text-2xl font-bold text-[#a81d22]">
+                পছন্দের ফ্রেমে পরিবর্তন করুন আপনার ফেসবুক প্রোফাইল ছবি
+                </h2>
 
-                        // ক. প্রথমে ইউজারের ছবি আঁকুন (পজিশন: X=150, Y=150, সাইজ: 500x500)
-                        ctx.drawImage(userImg, 150, 150, 500, 500);
+             <div class="w-full h-48 md:h-56 bg-gradient-to-r from-[#a81d22] to-[#dd2c31] rounded-xl border-2 border-dashed border-red-400 flex flex-col items-center justify-center text-white cursor-pointer hover:opacity-90 transition shadow-inner">
+                <i class="fas fa-camera-rotate text-3xl md:text-4xl mb-2"></i>
+                <span class="font-bold text-base md:text-lg">আপনার ছবি দিন</span>
+            </div>
 
-                        // খ. তার ওপরে ফ্রেমের ছবি আঁকুন (পুরো ক্যানভাস জুড়ে)
-                        ctx.drawImage(frame, 0, 0, 800, 800);
+            <div class="w-full flex flex-col gap-2">
+                <label class="font-bold text-gray-700 text-sm md:text-base">
+                    আপনার নাম লিখুন <span class="text-red-600">*</span>
+                </label>
+                <input type="text" placeholder="আপনার নাম" class="input input-bordered w-full bg-white focus:border-[#a81d22] focus:outline-none rounded-xl border-gray-300 text-gray-800" required />
+            </div>
 
-                        // গ. এবার নাম লিখুন
-                        ctx.font = "bold 40px Arial"; // এখানে বাংলা ফন্ট দিতে পারেন
-                        ctx.fillStyle = "#000000"; // কালো রঙ
-                        ctx.textAlign = "center";
-                        ctx.fillText(name, 400, 720); // নাম বসানোর পজিশন
+        </div>
 
-                        // ডাউনলোড বাটন সচল করা
-                        const downloadBtn = document.getElementById('downloadBtn');
-                        downloadBtn.href = canvas.toDataURL("image/png");
-                        downloadBtn.download = "my_photocard.png";
-                        downloadBtn.style.display = "inline-block";
-                    }
-                    userImg.src = event.target.result;
-                }
-                reader.readAsDataURL(imageInput);
-            }
-        }
-    </script>
+            <div class="w-full sm:w-[80%] md:w-[60%] lg:w-[38%] flex justify-center">
+                <div class="w-full aspect-square bg-white rounded-2xl p-2 shadow-lg border border-gray-100">
+                <img src="assets/eid-card.png" alt="Asia Post Frame" class="w-full h-full object-cover rounded-xl">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="w-full mt-4 flex flex-col sm:flex-row gap-3 justify-center">
+            <button id="download-btn" class="btn bg-gradient-to-r from-[#a81d22] to-[#dd2c31] hover:from-[#7a0d10] hover:to-[#a81d22] text-white font-bold px-8 py-3 rounded-xl border-none shadow-md flex items-center justify-center gap-2 transition duration-200 w-full sm:w-auto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+                ইমেজটি ডাউনলোড করুন
+            </button>
+        </div>
+
+    </div>
+
+
 </body>
 </html>
