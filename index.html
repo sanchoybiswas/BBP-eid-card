@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>ফটোকার্ড মেকার</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input, button { margin: 10px; padding: 10px; font-size: 16px; }
+        canvas { border: 1px solid #ccc; margin-top: 20px; max-width: 100%; }
+    </style>
+</head>
+<body>
+
+    <h2>সহজ ফটোকার্ড মেকার</h2>
+    
+    <input type="text" id="nameInput" placeholder="আপনার নাম লিখুন"><br>
+    <input type="file" id="imageInput" accept="image/*"><br>
+    <button onclick="generateCard()">ফটোকার্ড তৈরি করুন</button><br>
+    
+    <a id="downloadBtn" style="display:none;"><button style="background: green; color: white;">ডাউনলোড করুন</button></a><br>
+
+    <canvas id="cardCanvas" width="800" height="800"></canvas>
+
+    <script>
+        function generateCard() {
+            const canvas = document.getElementById('cardCanvas');
+            const ctx = canvas.getContext('2d');
+            const name = document.getElementById('nameInput').value;
+            const imageInput = document.getElementById('imageInput').files[0];
+
+            if (!name || !imageInput) {
+                alert("দয়া করে নাম এবং ছবি দুটোই দিন!");
+                return;
+            }
+
+            // ১. প্রথমে আপনার ফ্রেমের ছবি লোড করুন
+            const frame = new Image();
+            frame.src = 'https://i.ibb.co/v4b3Ym7/frame.png'; // এখানে আপনার ফ্রেমের আসল লিংক দিবেন
+            
+            frame.onload = function() {
+                // ২. ইউজারের ছবি লোড করুন
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const userImg = new Image();
+                    userImg.onload = function() {
+                        // ক্যানভাস পরিষ্কার করা
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        // ক. প্রথমে ইউজারের ছবি আঁকুন (পজিশন: X=150, Y=150, সাইজ: 500x500)
+                        ctx.drawImage(userImg, 150, 150, 500, 500);
+
+                        // খ. তার ওপরে ফ্রেমের ছবি আঁকুন (পুরো ক্যানভাস জুড়ে)
+                        ctx.drawImage(frame, 0, 0, 800, 800);
+
+                        // গ. এবার নাম লিখুন
+                        ctx.font = "bold 40px Arial"; // এখানে বাংলা ফন্ট দিতে পারেন
+                        ctx.fillStyle = "#000000"; // কালো রঙ
+                        ctx.textAlign = "center";
+                        ctx.fillText(name, 400, 720); // নাম বসানোর পজিশন
+
+                        // ডাউনলোড বাটন সচল করা
+                        const downloadBtn = document.getElementById('downloadBtn');
+                        downloadBtn.href = canvas.toDataURL("image/png");
+                        downloadBtn.download = "my_photocard.png";
+                        downloadBtn.style.display = "inline-block";
+                    }
+                    userImg.src = event.target.result;
+                }
+                reader.readAsDataURL(imageInput);
+            }
+        }
+    </script>
+</body>
+</html>
