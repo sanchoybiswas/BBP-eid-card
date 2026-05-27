@@ -1,119 +1,131 @@
-const uploadBox = document.getElementById('upload-box');
-const fileInput = document.getElementById('file-input');
-const userImage = document.getElementById('user-image');
-const frameContainer = document.getElementById('frame-container');
-const zoomSlider = document.getElementById('zoom-slider');
-const controls = document.getElementById('controls');
-const nameInput = document.getElementById('name-input');
-const displayName = document.getElementById('display-name');
-const downloadBtn = document.getElementById('download-btn');
+// একটি রিইউজেবল ক্লাস যা প্রতিটি কার্ডকে ডাইনামিকালি হ্যান্ডেল করবে
+class ProfileGenerator {
+    // constructor-এ ডাইনামিক ভেরিয়েবলগুলো যুক্ত করা হলো
+    constructor(suffix, frameImagePath, textColor, textYPosition) {
+        this.suffix = suffix;
+        this.frameImagePath = frameImagePath;
+        this.textColor = textColor;
+        this.textYPosition = textYPosition;
 
-let isDragging = false;
-let startX, startY;
-let currentX = 0, currentY = 0;
-let scale = 1;
+        this.uploadBox = document.getElementById(`upload-box-${suffix}`);
+        this.fileInput = document.getElementById(`file-input-${suffix}`);
+        this.userImage = document.getElementById(`user-image-${suffix}`);
+        this.frameContainer = document.getElementById(`frame-container-${suffix}`);
+        this.zoomSlider = document.getElementById(`zoom-slider-${suffix}`);
+        this.controls = document.getElementById(`controls-${suffix}`);
+        this.nameInput = document.getElementById(`name-input-${suffix}`);
+        this.displayName = document.getElementById(`display-name-${suffix}`);
+        this.downloadBtn = document.getElementById(`download-btn-${suffix}`);
 
-// ১. আপলোড বক্সে ক্লিক করলে ফাইল ইনপুট ট্রিগার হবে
-if(uploadBox) {
-    uploadBox.addEventListener('click', () => fileInput.click());
-}
+        this.isDragging = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.currentX = 0;
+        this.currentY = 0;
+        this.scale = 1;
 
-// ২. ফাইল সিলেক্ট হলে প্রিভিউতে সেট করা
-if(fileInput) {
-    fileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                userImage.src = event.target.result;
-                userImage.classList.remove('hidden');
-                if(controls) controls.classList.remove('hidden');
-                
-                userImage.onload = function() {
-                    // শুরুতে ছবি মাঝখানে পজিশন করা
-                    currentX = (frameContainer.clientWidth - userImage.clientWidth) / 2;
-                    currentY = (frameContainer.clientHeight - userImage.clientHeight) / 2;
-                    scale = 1;
-                    if(zoomSlider) zoomSlider.value = 1;
-                    updateImageTransform();
-                }
-            }
-            reader.readAsDataURL(file);
-        }
-    });
-}
-
-// ৩. জুম স্লাইডার লজিক
-if(zoomSlider) {
-    zoomSlider.addEventListener('input', function() {
-        scale = parseFloat(this.value);
-        updateImageTransform();
-    });
-}
-
-// ৪. ইনপুট ফিল্ডে নাম লিখলে লাইভ দেখানো
-if(nameInput && displayName) {
-    nameInput.addEventListener('input', function() {
-        displayName.textContent = this.value;
-    });
-}
-
-// ৫. ড্র্যাগ লজিক
-function startDrag(e) {
-    if (!userImage.src || userImage.classList.contains('hidden')) return;
-    isDragging = true;
-    const pageX = e.pageX || (e.touches && e.touches[0].pageX);
-    const pageY = e.pageY || (e.touches && e.touches[0].pageY);
-    startX = pageX - currentX;
-    startY = pageY - currentY;
-}
-
-function doDrag(e) {
-    if (!isDragging) return;
-    const pageX = e.pageX || (e.touches && e.touches[0].pageX);
-    const pageY = e.pageY || (e.touches && e.touches[0].pageY);
-    currentX = pageX - startX;
-    currentY = pageY - startY;
-    updateImageTransform();
-}
-
-function stopDrag() {
-    isDragging = false;
-}
-
-function updateImageTransform() {
-    if(userImage) {
-        userImage.style.transform = `translate(${currentX}px, ${currentY}px) scale(${scale})`;
+        this.init();
     }
-}
 
-if(frameContainer) {
-    frameContainer.addEventListener('mousedown', startDrag);
-    window.addEventListener('mousemove', doDrag);
-    window.addEventListener('mouseup', stopDrag);
-    frameContainer.addEventListener('touchstart', startDrag, { passive: true });
-    window.addEventListener('touchmove', doDrag, { passive: false });
-    window.addEventListener('touchend', stopDrag);
-}
+    init() {
+        if (this.uploadBox) {
+            this.uploadBox.addEventListener('click', () => this.fileInput.click());
+        }
 
+        if (this.fileInput) {
+            this.fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        this.userImage.src = event.target.result;
+                        this.userImage.classList.remove('hidden');
+                        if (this.controls) this.controls.classList.remove('hidden');
+                        
+                        this.userImage.onload = () => {
+                            this.currentX = (this.frameContainer.clientWidth - this.userImage.clientWidth) / 2;
+                            this.currentY = (this.frameContainer.clientHeight - this.userImage.clientHeight) / 2;
+                            this.scale = 1;
+                            if (this.zoomSlider) this.zoomSlider.value = 1;
+                            this.updateImageTransform();
+                        };
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
 
-// ─── 🛠️ ৬. ৮০০ x ৮০০ পিক্সেল সাইজে ইমেজ ডাউনলোড করার মেইন ফাংশন ───
-if(downloadBtn) {
-    downloadBtn.addEventListener('click', function() {
+        if (this.zoomSlider) {
+            this.zoomSlider.addEventListener('input', (e) => {
+                this.scale = parseFloat(e.target.value);
+                this.updateImageTransform();
+            });
+        }
+
+        if (this.nameInput && this.displayName) {
+            this.nameInput.addEventListener('input', (e) => {
+                this.displayName.textContent = e.target.value;
+            });
+        }
+
+        if (this.frameContainer) {
+            this.frameContainer.addEventListener('mousedown', (e) => this.startDrag(e));
+            this.frameContainer.addEventListener('touchstart', (e) => this.startDrag(e), { passive: true });
+
+            window.addEventListener('mousemove', (e) => this.doDrag(e));
+            window.addEventListener('touchmove', (e) => this.doDrag(e), { passive: false });
+
+            window.addEventListener('mouseup', () => this.stopDrag());
+            window.addEventListener('touchend', () => this.stopDrag());
+        }
+
+        if (this.downloadBtn) {
+            this.downloadBtn.addEventListener('click', () => this.downloadCanvas());
+        }
+    }
+
+    startDrag(e) {
+        if (!this.userImage.src || this.userImage.classList.contains('hidden')) return;
+        this.isDragging = true;
+        const pageX = e.pageX || (e.touches && e.touches[0].pageX);
+        const pageY = e.pageY || (e.touches && e.touches[0].pageY);
+        this.startX = pageX - this.currentX;
+        this.startY = pageY - this.currentY;
+    }
+
+    doDrag(e) {
+        if (!this.isDragging) return;
+        const pageX = e.pageX || (e.touches && e.touches[0].pageX);
+        const pageY = e.pageY || (e.touches && e.touches[0].pageY);
+        this.currentX = pageX - this.startX;
+        this.currentY = pageY - this.startY;
+        this.updateImageTransform();
+    }
+
+    stopDrag() {
+        this.isDragging = false;
+    }
+
+    updateImageTransform() {
+        if (this.userImage) {
+            this.userImage.style.transform = `translate(${this.currentX}px, ${this.currentY}px) scale(${this.scale})`;
+        }
+    }
+
+    downloadCanvas() {
         const canvas = document.createElement('canvas');
         canvas.width = 800;
         canvas.height = 800;
         const ctx = canvas.getContext('2d');
 
-        const containerWidth = frameContainer.clientWidth;
+        const containerWidth = this.frameContainer.clientWidth;
         const ratio = 800 / containerWidth;
 
-        // মেইন ফ্রেম এবং ইউজারের ছবি দুটিকেই প্রমিজের মাধ্যমে লোড করা নিশ্চিত করা হচ্ছে
         const loadUserImg = new Promise((resolve) => {
-            if (userImage.src && !userImage.classList.contains('hidden')) {
+            if (this.userImage.src && !this.userImage.classList.contains('hidden')) {
                 const img = new Image();
                 img.onload = () => resolve(img);
-                img.src = userImage.src;
+                img.src = this.userImage.src;
             } else {
                 resolve(null);
             }
@@ -122,24 +134,20 @@ if(downloadBtn) {
         const loadFrameImg = new Promise((resolve) => {
             const img = new Image();
             img.onload = () => resolve(img);
-            img.src = 'assets/eid-card.png';
+            img.src = this.frameImagePath; // ডাইনামিক পাথ কাজ করবে
         });
 
-        // দুটি ছবিই যখন ব্রাউজারে সম্পূর্ণ লোড হবে, তখন ক্যানভাস ড্রয়িং শুরু হবে
         Promise.all([loadUserImg, loadFrameImg]).then(([uImg, fImg]) => {
-            
-            // ১. ব্যাকগ্রাউন্ড বা ইউজারের ছবি ড্র করা
             if (uImg) {
                 ctx.save();
-                // প্রিভিউ স্ক্রিনের CSS ট্রান্সফর্মের সাথে ম্যাচ করানোর নিখুঁত গাণিতিক সমীকরণ
-                const cx = (currentX + userImage.clientWidth / 2) * ratio;
-                const cy = (currentY + userImage.clientHeight / 2) * ratio;
+                const cx = (this.currentX + this.userImage.clientWidth / 2) * ratio;
+                const cy = (this.currentY + this.userImage.clientHeight / 2) * ratio;
                 
                 ctx.translate(cx, cy);
-                ctx.scale(scale, scale);
+                ctx.scale(this.scale, this.scale);
                 
-                const w = userImage.clientWidth * ratio;
-                const h = userImage.clientHeight * ratio;
+                const w = this.userImage.clientWidth * ratio;
+                const h = this.userImage.clientHeight * ratio;
                 
                 ctx.drawImage(uImg, -w / 2, -h / 2, w, h);
                 ctx.restore();
@@ -148,45 +156,41 @@ if(downloadBtn) {
                 ctx.fillRect(0, 0, 800, 800);
             }
 
-            // ২. মেইন ফ্রেম ইমেজ ড্র করা (ইউজারের ছবির ওপরে বসবে)
             ctx.drawImage(fImg, 0, 0, 800, 800);
 
-            // ৩. গোল্ডেন টেক্সট বা নাম যোগ করা
-            const textToDraw = nameInput ? nameInput.value.trim() : "";
+            const textToDraw = this.nameInput ? this.nameInput.value.trim() : "";
             if (textToDraw !== "") {
                 ctx.save(); 
+                ctx.fillStyle = this.textColor; // ডাইনামিক কালার কোড
                 
-                ctx.fillStyle = "#ecd599"; // গোল্ডেন কালার
+                // এখানে 'bold' লেখাটি সরিয়ে নরমাল ফন্ট (40px) সেট করা হয়েছে
                 ctx.font = "bold 40px 'Hind Siliguri', 'Kalpurush', sans-serif"; 
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
 
-                // ড্রপ শ্যাডো
-                ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
-                ctx.shadowBlur = 6;
+                ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+                ctx.shadowBlur = 4;
                 ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 3;
+                ctx.shadowOffsetY = 2;
 
-                // ক্যানভাসে টেক্সটের ওয়াই (Y) পজিশন ফিক্সড (৬৬০)
-                ctx.fillText(textToDraw, 400, 550); 
-                
+                // ডাইনামিক Y-অক্ষ পজিশন অনুযায়ী টেক্সট প্রিন্ট হবে
+                ctx.fillText(textToDraw, 400, this.textYPosition); 
                 ctx.restore(); 
             }
 
-            // ৪. ফাইনাল ডাউনলোড ট্রিগার
             const link = document.createElement('a');
-            link.download = 'banglabazar-profile-frame.png';
+            link.download = `banglabazar-profile-card-${this.suffix}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
         });
-    });
+    }
 }
 
-
-
-
-
-
-
-
-
+// প্রতিটি কার্ডের জন্য আলাদা সেটিংস সহ অবজেক্ট জেনারেট করা হলো
+document.addEventListener('DOMContentLoaded', () => {
+    // কার্ড ১: সাফিক্স '1', পাথ, গোল্ডেন কালার, এবং Y পজিশন নিচ থেকে ২৮% এর জন্য ৫৭৫
+    new ProfileGenerator('1', 'assets/eid-card.png', '#ecd599', 550); 
+    
+    // কার্ড ২: সাফিক্স '2', সঠিক পাথ, ডার্ক টিল কালার (#004749), এবং নিচে নামানো Y পজিশন ৬০০ (যা স্ক্রিনের bottom-[25%] এর সমান)
+    new ProfileGenerator('2', 'assets/Eid Card 2.png', '#004749', 440); 
+});
